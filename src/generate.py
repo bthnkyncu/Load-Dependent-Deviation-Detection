@@ -42,7 +42,7 @@ def _make_meters(cfg: Config, rng: np.random.Generator, start: pd.Timestamp) -> 
     beta = np.full(n, np.nan)
     beta[tampered_idx] = rng.choice(cfg.TAMPER_BETA_CHOICES, size=n_tampered)
 
-    t0 = np.full(n, pd.NaT, dtype="datetime64[ns]")
+    t0 = np.full(n, np.datetime64("NaT"), dtype="datetime64[ns]")
     lo_days, hi_days = cfg.TAMPER_T0_RANGE_DAYS
     t0_offset_days = rng.uniform(lo_days - 1.0, hi_days - 1.0, size=n_tampered)
     t0[tampered_idx] = (start + pd.to_timedelta(t0_offset_days, unit="D")).values
